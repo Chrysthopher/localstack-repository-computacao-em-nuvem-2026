@@ -1,0 +1,21 @@
+# LocalStack para rodar o SQS localmente.
+#
+# Desde março/2026 a imagem atual do LocalStack exige uma conta (gratuita) e um auth token:
+#   export LOCALSTACK_AUTH_TOKEN=seu-token      (Linux/macOS)
+#   set LOCALSTACK_AUTH_TOKEN=seu-token         (Windows cmd)
+# Alternativa sem conta: usar uma tag antiga da edição Community, por exemplo:
+#   LOCALSTACK_IMAGE=localstack/localstack:4.12 docker compose up -d
+services:
+  localstack:
+    image: ${LOCALSTACK_IMAGE:-localstack/localstack:latest}
+    container_name: localstack-sqs
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs, dynamodb
+      - AWS_DEFAULT_REGION=us-east-1
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:-}
+    volumes:
+     
+      - ./localstack/init-filas.sh:/etc/localstack/init/ready.d/init-filas.sh
+      - /var/run/docker.sock:/var/run/docker.sock

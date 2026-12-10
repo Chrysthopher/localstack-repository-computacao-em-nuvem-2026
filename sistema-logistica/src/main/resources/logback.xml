@@ -1,0 +1,21 @@
+<configuration>
+  
+  <property name="APP_LEVEL" value="${LOG_LEVEL:-DEBUG}"/>
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) [%thread] %cyan(%logger{0}) - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  
+  <logger name="br.edu.utfpr.sqs" level="${APP_LEVEL}"/>
+
+ 
+  <logger name="software.amazon.awssdk" level="WARN"/>
+  <logger name="org.apache.http" level="WARN"/>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>
